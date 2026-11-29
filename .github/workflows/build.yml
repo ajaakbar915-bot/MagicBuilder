@@ -1,0 +1,21 @@
+name: Build MagicBuilder
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - run: dotnet build MagicBuilder.csproj -c Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MagicBuilder
+          path: bin/Release/net9.0/MagicBuilder.dll
+          if-no-files-found: error
