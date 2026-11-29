@@ -3,7 +3,6 @@
     <TargetFramework>net9.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Samakan dengan versi TShock server -->
     <PackageReference Include="TShock" Version="6.2.1" ExcludeAssets="runtime" />
   </ItemGroup>
 </Project>
